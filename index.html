@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <style>
+    @font-face {
+      font-family: 'ade';
+      src: url('MONOSPACE XT.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      user-select: none;
+      -ms-user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'ade';
+      min-height: 100vh;
+      background-image: url(mam.png);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+    .head {
+      position: fixed;
+      min-width: 1600px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      background: lab(0% 0 0 / 0.10980392156862745);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-bottom: 2px solid lab(0% 0 0);
+      z-index: 2;
+    }
+    .head img {
+      position: relative;
+      left: -15px;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid lab(0% 0 0);
+      border-radius: 10px;
+    }
+    .head h2 {
+      position: absolute;
+      left: 70px;
+      font-size: 20px;
+      text-align: center;
+    }
+    .head span {
+      color: red;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto;
+      margin-bottom: 15px;
+      padding-top: 62px; /* Memberi ruang sesuai tinggi header */
+}
+    .iden {
+      position: relative;
+      margin-top: 15px;
+      padding: 10px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      background-color: lab(0% 0 0 / 0.10980392156862745);
+      border: 1.5px solid lab(0% 0 0);
+      border-radius: 12px;
+    }
+    .iden img {
+      position: relative;
+      top: 2.5px;
+      width: 60px;
+      height: 60px;
+      border: 1.5px solid lab(0% 0 0);
+      border-radius: 10px;
+    }
+    .status, .gender, .umur, .sekolah {
+      font-size: 10px;
+      color: navy;
+    }
+    .judul {
+      position: absolute;
+      top: 15px;
+      left: 85px;
+    }
+    .status {
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+    }
+    .t {
+      padding: 5px;
+      background: hwb(0 100% 0% / 0.1607843137254902);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1.2px solid lab(0% 0 0);
+      border-radius: 8px;
+    }
+    span {
+      color: red;
+    }
+    .status {
+      position: absolute;
+      top: 43px;
+      left: 83px;
+    }
+   .amba {
+     border: none;
+     background-color: lab(0% 0 0);
+     height: 2px;
+     width: 99%; 
+     margin: 10px auto;
+    }
+    .box-apk {
+      padding: 10px;
+      width: 100%;
+      background: hwb(0 100% 0% / 0.12156862745098039);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1.5px solid black;
+      border-radius: 12px;
+    }
+    .box-apk img {
+      height: 100%;
+      width: 100%;
+      border-radius: 12px;
+      border: 1.5px solid #000000;
+    }
+    .name-apk {
+      font-size: 20px;
+      padding-left: 10px;
+      margin: 10px;
+      color: white;
+    }
+    .des {
+      color: hwb(0 100% 0% / 0.7019607843137254);
+      font-size: 15px;
+      padding-left: 10px;
+      margin: 10px;
+    }
+    .des-isi {
+      padding: 10px;
+      width: 100%;
+      background: hwb(0 100% 0% / 0.050980392156862744);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1.5px solid black;
+      border-radius: 12px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: white;
+      background-color: black;
+      border-radius: 12px;
+}
+
+  </style>
+</head>
+<body>
+    <header class="head">
+      <img src="x.png" alt="deym">
+      <h2>MY <span>COLLECTION</span></h2>
+    </header>
+    <div class="container">
+      <div class="iden">
+        <img src="slip.png" alt="axen">
+        <h2 class="judul">AXEN <span>JAVA</span></h2>
+        <div class="status">
+          <div class="t gender">Gender : <span>Lanang</div>
+          <div class="t umur">Umur : <span>13</div>
+        </div>
+      </div>
+      <hr class="amba">
+      <div class="box-apk">
+        <img src="cinzel-logo.jpg" alt="dex">
+        <h2 class="name-apk">CINZEL APP</h2>
+        <hr class="amba">
+        <h2 class="des">DESCRIPTION</h2>
+        <div class="des-isi">
+          <p>Aplikasi Axen pada bulan oktober atau nomeber 2026</p>
+          <p>fungsi dan kegunaan aplikasi ini adalah untuk mendownload foto atau vidio tampa watermark</p>
+        </div>
+        <hr class="amba">
+        <a href="base.apk" download="CINZEL APP BY AXEN" class="btn">
+          DOWNLOAD CINZEL
+        </a>
+      </div>
+    </div>
+</body>
+</html>
