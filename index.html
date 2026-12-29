@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title></title>
   <style>
     @font-face {
@@ -133,6 +133,7 @@
      margin: 10px auto;
     }
     .box-apk {
+      position: relative;
       padding: 10px;
       width: 100%;
       background: hwb(0 100% 0% / 0.12156862745098039);
@@ -141,7 +142,34 @@
       border: 1.5px solid black;
       border-radius: 12px;
     }
+    .merk {
+      width: 75px;
+      padding: 3px;
+      padding-top: 4px;
+      text-align: center;
+      border: 1.5px solid hwb(0 0% 0%);
+      border-radius: 10px;
+      font-size: 15px;
+      background: hwb(0 0% 0% / 0.2784313725490196);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .label {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      font-size: 12px;
+      color: white;
+      background: hwb(120 0% 49% / 0.3803921568627451);
+      border: 1.5px solid hwb(101 0% 50% / 0.5411764705882353);
+      padding: 5px;
+      border-radius: 10px;
+      
+    }
     .box-apk img {
+      margin-top: 10px;
       height: 100%;
       width: 100%;
       border-radius: 12px;
@@ -176,10 +204,17 @@
       padding: 14px 16px;
       text-decoration: none;
       color: white;
-      background-color: black;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      background-color: lab(0% 0 0 / 0.10980392156862745);
+      border: 1.5px solid black;
       border-radius: 12px;
-}
-
+      transition: all 200ms ease;
+    }
+    .btn:active {
+      background-color: hwb(0 100% 0% / 0.32941176470588235);
+    }
+  
   </style>
 </head>
 <body>
@@ -198,17 +233,35 @@
       </div>
       <hr class="amba">
       <div class="box-apk">
+       <div class="merk">PROJECT</div>
+       <div class="label">100% AMAN</div>
         <img src="cinzel-logo.jpg" alt="dex">
         <h2 class="name-apk">CINZEL APP</h2>
         <hr class="amba">
         <h2 class="des">DESCRIPTION</h2>
         <div class="des-isi">
-          <p>Aplikasi milik Axen yang di buat pada bulan oktober atau november 2026</p>
-          <p>fungsi dan kegunaan aplikasi ini adalah untuk mendownload foto atau vidio tanpa watermark</p>
+          <p>Aplikasi Axen pada bulan oktober atau november 2026</p>
+          <p>fungsi dan kegunaan aplikasi ini adalah untuk mendownload foto atau vidio tampa watermark sekaligus mengunduh audio pada vidio tiktok</p>
         </div>
         <hr class="amba">
-        <a href="base.apk" download="CINZEL APP BY AXEN" class="btn">
+        <a href="cinzel.apk" download="CINZEL APP BY AXEN" class="btn">
           DOWNLOAD CINZEL
+        </a>
+      </div>
+      <div class="box-apk">
+       <div class="merk">PROJECT</div>
+       <div class="label">100% AMAN</div>
+        <img src="app_icon.png" alt="dex">
+        <h2 class="name-apk">CSM APP</h2>
+        <hr class="amba">
+        <h2 class="des">DESCRIPTION</h2>
+        <div class="des-isi">
+          <p>Aplikasi CSM di buat oleh admin pada berapa bulan lalu mungkin karena aplikasi ini sudah cukup lama</p>
+          <p>fungsi dan kegunaan aplikasi ini adalah untuk mendownload foto atau vidio tanpa watermark sayang nya karena aplikasi ini aplikasi pertama jadi belum terupdate dan ini support hanya untuk tiktok seperti cinzel</p>
+        </div>
+        <hr class="amba">
+        <a href="csm.apk" download="CSM APP BY AXEN" class="btn">
+          DOWNLOAD CSM
         </a>
       </div>
     </div>
