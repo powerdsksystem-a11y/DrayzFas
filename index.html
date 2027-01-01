@@ -69,7 +69,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Mengunci scroll halaman utama saat popup sedang tampil */
     body.modal-open {
       overflow: hidden;
     }
@@ -183,7 +182,93 @@
     }
 
     /* ========================================
-       5. KARTU APLIKASI (PROJECT)
+       5. NOTIFIKASI / PEMBERITAHUAN
+       ======================================== */
+    .notif-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-height: 84px;
+      padding: 12px 46px 12px 14px;
+      background-color: #ffffff;
+      color: #000000;
+      border: var(--border-popup);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .notif-card.is-closing {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
+
+    .notif-card[hidden] {
+      display: none;
+    }
+
+    .notif-ribbon {
+      position: absolute;
+      top: 8px;
+      right: -26px;
+      width: 88px;
+      padding: 3px 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-align: center;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .notif-title {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .notif-text {
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .notif-close {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: #000000;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: opacity 150ms ease;
+    }
+
+    .notif-close:hover,
+    .notif-close:active {
+      opacity: 0.55;
+    }
+
+    .notif-close:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ========================================
+       6. KARTU APLIKASI (PROJECT)
        ======================================== */
     .app-card {
       padding: 10px;
@@ -280,7 +365,7 @@
     }
 
     /* ========================================
-       6. POPUP OVERLAY (NGAMBANG DI ATAS WEB)
+       7. POPUP OVERLAY
        ======================================== */
     .popup-overlay {
       position: fixed;
@@ -393,7 +478,7 @@
     }
 
     /* ========================================
-       7. KARTU TOTAL KUNJUNGAN
+       8. KARTU TOTAL KUNJUNGAN
        ======================================== */
     .visitor-wrapper {
       width: 100%;
@@ -466,6 +551,14 @@
 
     <hr class="divider">
 
+    <!-- Notifikasi / Pemberitahuan -->
+    <section id="notifBanner" class="notif-card" role="status" aria-live="polite">
+      <span class="notif-ribbon" aria-hidden="true">INFO</span>
+      <h2 class="notif-title">PEMBERITAHUAN</h2>
+      <p class="notif-text">Jika aplikasi gagal diunduh, coba unduh ulang agar aplikasi berhasil diunduh.</p>
+      <button type="button" id="closeNotifBtn" class="notif-close" aria-label="Tutup pemberitahuan">&times;</button>
+    </section>
+
     <!-- Kartu Aplikasi: CINZEL -->
     <article class="app-card">
       <div class="app-badges">
@@ -507,7 +600,7 @@
     </article>
   </main>
 
-  <!-- POPUP OVERLAY (OTOMATIS MUNCUL DI ATAS HALAMAN UTAMA) -->
+  <!-- POPUP OVERLAY -->
   <div id="welcomePopup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
     <div class="popup-card">
       <img src="asek.jpg" alt="Latar belakang popup" class="popup-bg">
@@ -557,14 +650,12 @@
 
     closePopupBtn.addEventListener('click', closePopup);
 
-    // Tutup jika klik area transparan di luar kartu popup
     welcomePopup.addEventListener('click', (event) => {
       if (event.target === welcomePopup) {
         closePopup();
       }
     });
 
-    // Tutup jika menekan tombol Escape di keyboard
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !welcomePopup.classList.contains('is-hidden')) {
         closePopup();
@@ -572,11 +663,23 @@
     });
 
     // ========================================
-    // 2. LOGIKA PENGHITUNG PENGUNJUNG
+    // 2. LOGIKA NOTIFIKASI
     // ========================================
-    // Kosongkan ("") untuk mode lokal sementara.
-    // Isi dengan URL Firebase Realtime Database Anda agar hitungan ASLI lintas semua pengunjung.
-    // Contoh: "https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+    const notifBanner = document.getElementById('notifBanner');
+    const closeNotifBtn = document.getElementById('closeNotifBtn');
+
+    if (notifBanner && closeNotifBtn) {
+      closeNotifBtn.addEventListener('click', () => {
+        notifBanner.classList.add('is-closing');
+        setTimeout(() => {
+          notifBanner.hidden = true;
+        }, 200);
+      });
+    }
+
+    // ========================================
+    // 3. LOGIKA PENGHITUNG PENGUNJUNG
+    // ========================================
     const FIREBASE_DB_URL = "";
 
     const STORAGE_KEYS = {
@@ -611,7 +714,7 @@
       const alreadyVisited = safeGetStorage(STORAGE_KEYS.visited) === 'true';
       const baseUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
 
-      // Mode 1: Hitungan asli global (menggunakan Firebase Realtime Database)
+      // Mode 1: Hitungan asli global (Firebase Realtime Database)
       if (baseUrl !== '') {
         try {
           if (!alreadyVisited) {
@@ -644,7 +747,7 @@
         }
       }
 
-      // Mode 2: Fallback lokal (hanya tersimpan di browser perangkat ini)
+      // Mode 2: Fallback lokal (tersimpan di browser perangkat ini)
       let localTotal = Number(safeGetStorage(STORAGE_KEYS.localCount) || 0);
       if (!alreadyVisited) {
         localTotal += 1;
