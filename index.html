@@ -1,269 +1,660 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYCOLECT</title>
   <style>
+    /* ========================================
+       1. FONT & VARIABEL WARNA
+       ======================================== */
     @font-face {
-      font-family: 'ade';
+      font-family: 'FontMain';
       src: url('MONOSPACE XT.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
     }
+
+    @font-face {
+      font-family: 'FontPopup';
+      src: url('abusuke.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-main: 'FontMain', monospace;
+      --font-popup: 'FontPopup', Arial, sans-serif;
+
+      --border-dark: 1.5px solid #000000;
+      --border-popup: 2px solid #000000;
+      --glass-dark: rgba(0, 0, 0, 0.11);
+      --glass-light: rgba(255, 255, 255, 0.12);
+      --glass-light-soft: rgba(255, 255, 255, 0.05);
+      --glass-btn-active: rgba(255, 255, 255, 0.33);
+      --accent-red: #ff0000;
+    }
+
+    /* ========================================
+       2. RESET & PENGATURAN DASAR
+       ======================================== */
     * {
       padding: 0;
       margin: 0;
       box-sizing: border-box;
     }
+
     html {
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
+
     html::-webkit-scrollbar {
       display: none;
     }
+
     body {
-      user-select: none;
-      -ms-user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'ade';
+      font-family: var(--font-main);
       min-height: 100vh;
-      background-image: url(mam.png);
+      background-image: url('mam.png');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
       background-repeat: no-repeat;
+      user-select: none;
+      -ms-user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .head {
+
+    /* Mengunci scroll halaman utama saat popup sedang tampil */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .text-accent {
+      color: var(--accent-red);
+    }
+
+    .divider {
+      border: none;
+      background-color: #000000;
+      height: 2px;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    /* ========================================
+       3. HEADER UTAMA
+       ======================================== */
+    .site-header {
       position: fixed;
-      min-width: 1600px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--glass-dark);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-bottom: 2px solid #000000;
+      z-index: 10;
+    }
+
+    .site-header img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border: var(--border-dark);
+      border-radius: 10px;
+    }
+
+    .site-header h1 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* ========================================
+       4. KONTAINER & KARTU PROFIL
+       ======================================== */
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 20px;
+      padding: 76px 12px 0;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+      background-color: var(--glass-dark);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: var(--border-dark);
+      border-radius: 12px;
+    }
+
+    .profile-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: var(--border-dark);
+      border-radius: 10px;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 10px;
+      color: navy;
+      padding: 5px 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1.2px solid #000000;
+      border-radius: 8px;
+    }
+
+    /* ========================================
+       5. KARTU APLIKASI (PROJECT)
+       ======================================== */
+    .app-card {
+      padding: 10px;
+      width: 100%;
+      background: var(--glass-light);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: var(--border-dark);
+      border-radius: 12px;
+    }
+
+    .app-badges {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 30px;
-      background: lab(0% 0 0 / 0.10980392156862745);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      border-bottom: 2px solid lab(0% 0 0);
-      z-index: 2;
+      gap: 8px;
     }
-    .head img {
-      position: relative;
-      left: -15px;
-      width: 40px;
-      height: 40px;
-      border: 1.5px solid lab(0% 0 0);
-      border-radius: 10px;
-    }
-    .head h2 {
-      position: absolute;
-      left: 70px;
-      font-size: 20px;
+
+    .badge-project {
+      padding: 4px 10px;
       text-align: center;
-    }
-    .head span {
-      color: red;
-    }
-    .container {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-      margin: 0 auto;
-      margin-bottom: 15px;
-      padding-top: 62px; /* Memberi ruang sesuai tinggi header */
-}
-    .iden {
-      position: relative;
-      margin-top: 15px;
-      padding: 10px;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      background-color: lab(0% 0 0 / 0.10980392156862745);
-      border: 1.5px solid lab(0% 0 0);
-      border-radius: 12px;
-    }
-    .iden img {
-      position: relative;
-      top: 2.5px;
-      width: 60px;
-      height: 60px;
-      border: 1.5px solid lab(0% 0 0);
+      border: var(--border-dark);
       border-radius: 10px;
-    }
-    .status, .gender, .umur, .sekolah {
-      font-size: 10px;
-      color: navy;
-    }
-    .judul {
-      position: absolute;
-      top: 15px;
-      left: 85px;
-    }
-    .status {
-      display: flex;
-      flex-direction: row;
-      gap: 5px;
-    }
-    .t {
-      padding: 5px;
-      background: hwb(0 100% 0% / 0.1607843137254902);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      border: 1.2px solid lab(0% 0 0);
-      border-radius: 8px;
-    }
-    span {
-      color: red;
-    }
-    .status {
-      position: absolute;
-      top: 43px;
-      left: 83px;
-    }
-   .amba {
-     border: none;
-     background-color: lab(0% 0 0);
-     height: 2px;
-     width: 99%; 
-     margin: 10px auto;
-    }
-    .box-apk {
-      position: relative;
-      padding: 10px;
-      width: 100%;
-      background: hwb(0 100% 0% / 0.12156862745098039);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      border: 1.5px solid black;
-      border-radius: 12px;
-    }
-    .merk {
-      width: 75px;
-      padding: 3px;
-      padding-top: 4px;
-      text-align: center;
-      border: 1.5px solid hwb(0 0% 0%);
-      border-radius: 10px;
-      font-size: 15px;
-      background: hwb(0 0% 0% / 0.2784313725490196);
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.28);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
     }
-    .label {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+
+    .badge-safe {
+      padding: 5px 8px;
       font-size: 12px;
-      color: white;
-      background: hwb(120 0% 49% / 0.3803921568627451);
-      border: 1.5px solid hwb(101 0% 50% / 0.5411764705882353);
-      padding: 5px;
+      color: #ffffff;
+      background: rgba(0, 130, 0, 0.38);
+      border: 1.5px solid rgba(40, 128, 0, 0.54);
       border-radius: 10px;
-      
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
     }
-    .box-apk img {
+
+    .app-cover {
+      display: block;
       margin-top: 10px;
-      height: 100%;
       width: 100%;
+      height: auto;
       border-radius: 12px;
-      border: 1.5px solid #000000;
+      border: var(--border-dark);
     }
-    .name-apk {
+
+    .app-title {
       font-size: 20px;
-      padding-left: 10px;
-      margin: 10px;
-      color: white;
+      margin: 10px 6px 6px;
+      color: #ffffff;
     }
-    .des {
-      color: hwb(0 100% 0% / 0.7019607843137254);
+
+    .section-label {
+      color: rgba(255, 255, 255, 0.7);
       font-size: 15px;
-      padding-left: 10px;
-      margin: 10px;
+      margin: 10px 6px 8px;
     }
-    .des-isi {
+
+    .app-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       padding: 10px;
+      font-size: 13px;
+      line-height: 1.4;
       width: 100%;
-      background: hwb(0 100% 0% / 0.050980392156862744);
+      background: var(--glass-light-soft);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
-      border: 1.5px solid black;
+      border: var(--border-dark);
       border-radius: 12px;
     }
-    .btn {
+
+    .btn-download {
       display: block;
       width: 100%;
-      box-sizing: border-box;
       text-align: center;
       padding: 14px 16px;
       text-decoration: none;
-      color: white;
+      color: #ffffff;
+      background-color: var(--glass-dark);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
-      background-color: lab(0% 0 0 / 0.10980392156862745);
-      border: 1.5px solid black;
+      border: var(--border-dark);
       border-radius: 12px;
-      transition: all 200ms ease;
+      transition: background-color 200ms ease;
     }
-    .btn:active {
-      background-color: hwb(0 100% 0% / 0.32941176470588235);
+
+    .btn-download:active {
+      background-color: var(--glass-btn-active);
     }
-  
+
+    /* ========================================
+       6. POPUP OVERLAY (NGAMBANG DI ATAS WEB)
+       ======================================== */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      padding: 14px 12px;
+      border: var(--border-popup);
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .popup-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .popup-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .popup-icon img {
+      display: block;
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: var(--border-dark);
+    }
+
+    .popup-title {
+      color: #ffffff;
+      letter-spacing: 2px;
+      font-family: var(--font-popup);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .popup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .popup-btn {
+      display: block;
+      width: 100%;
+      font-family: var(--font-popup);
+      font-size: 13px;
+      padding: 14px 12px;
+      text-align: center;
+      text-decoration: none;
+      color: #000000;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: var(--border-popup);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+
+    .popup-btn:active {
+      background: var(--glass-btn-active);
+    }
+
+    .powered-by {
+      font-family: var(--font-popup);
+      font-size: 12px;
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.35);
+      width: fit-content;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* ========================================
+       7. KARTU TOTAL KUNJUNGAN
+       ======================================== */
+    .visitor-wrapper {
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .visitor-card {
+      position: relative;
+      width: 100%;
+      height: 90px;
+      background: #000000;
+      border: var(--border-popup);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .visitor-bg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visitor-content {
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .visitor-content h2 {
+      font-family: var(--font-popup);
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .visitor-count {
+      font-family: var(--font-popup);
+      font-size: 26px;
+      line-height: 1;
+      white-space: nowrap;
+      color: #ffffff;
+    }
   </style>
 </head>
-<body>
-    <header class="head">
-      <img src="x.png" alt="deym">
-      <h2>MY <span>COLLECTION</span></h2>
-    </header>
-    <div class="container">
-      <div class="iden">
-        <img src="slip.png" alt="axen">
-        <h2 class="judul">AXEN <span>JAVA</span></h2>
-        <div class="status">
-          <div class="t gender">Gender : <span>Misterius</div>
-          <div class="t umur">Umur : <span>Misterius</div>
+<body class="modal-open">
+
+  <!-- HEADER UTAMA -->
+  <header class="site-header">
+    <img src="x.png" alt="Logo My Collection">
+    <h1>MY <span class="text-accent">COLLECTION</span></h1>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container">
+    <!-- Kartu Profil -->
+    <section class="profile-card">
+      <img src="slip.png" alt="Foto profil Axen">
+      <div class="profile-info">
+        <h2 class="profile-name">AXEN <span class="text-accent">JAVA</span></h2>
+        <div class="profile-tags">
+          <div class="tag">Gender: <span class="text-accent">Misterius</span></div>
+          <div class="tag">Umur: <span class="text-accent">Misterius</span></div>
         </div>
       </div>
-      <hr class="amba">
-      <div class="box-apk">
-       <div class="merk">PROJECT</div>
-       <div class="label">100% AMAN</div>
-        <img src="cinzel-logo.jpg" alt="dex">
-        <h2 class="name-apk">CINZEL APP</h2>
-        <hr class="amba">
-        <h2 class="des">DESCRIPTION</h2>
-        <div class="des-isi">
-          <p>Aplikasi Axen pada bulan oktober atau november 2026</p>
-          <p>fungsi dan kegunaan aplikasi ini adalah untuk mendownload foto atau vidio tampa watermark sekaligus mengunduh audio pada vidio tiktok</p>
-        </div>
-        <hr class="amba">
-        <a href="cinzel.apk" download="CINZEL APP BY AXEN" class="btn">
-          DOWNLOAD CINZEL
-        </a>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Kartu Aplikasi: CINZEL -->
+    <article class="app-card">
+      <div class="app-badges">
+        <span class="badge-project">PROJECT</span>
+        <span class="badge-safe">100% AMAN</span>
       </div>
-      <div class="box-apk">
-       <div class="merk">PROJECT</div>
-       <div class="label">100% AMAN</div>
-        <img src="app_icon.png" alt="dex">
-        <h2 class="name-apk">CSM APP</h2>
-        <hr class="amba">
-        <h2 class="des">DESCRIPTION</h2>
-        <div class="des-isi">
-          <p>Aplikasi CSM di buat oleh admin pada berapa bulan lalu mungkin karena aplikasi ini sudah cukup lama</p>
-          <p>fungsi dan kegunaan aplikasi ini adalah untuk mendownload foto atau vidio tanpa watermark sayang nya karena aplikasi ini aplikasi pertama jadi belum terupdate dan ini support hanya untuk tiktok seperti cinzel</p>
+      <img src="cinzel-logo.jpg" alt="Logo CINZEL App" class="app-cover">
+      <h2 class="app-title">CINZEL APP</h2>
+      <hr class="divider">
+      <h3 class="section-label">DESCRIPTION</h3>
+      <div class="app-desc">
+        <p>Aplikasi Axen pada bulan Oktober atau November 2026.</p>
+        <p>Fungsi dan kegunaan aplikasi ini adalah untuk mengunduh foto atau video tanpa watermark sekaligus mengunduh audio pada video TikTok.</p>
+      </div>
+      <hr class="divider">
+      <a href="cinzel.apk" download="CINZEL APP BY AXEN.apk" class="btn-download">
+        DOWNLOAD CINZEL
+      </a>
+    </article>
+
+    <!-- Kartu Aplikasi: CSM -->
+    <article class="app-card">
+      <div class="app-badges">
+        <span class="badge-project">PROJECT</span>
+        <span class="badge-safe">100% AMAN</span>
+      </div>
+      <img src="app_icon.png" alt="Logo CSM App" class="app-cover">
+      <h2 class="app-title">CSM APP</h2>
+      <hr class="divider">
+      <h3 class="section-label">DESCRIPTION</h3>
+      <div class="app-desc">
+        <p>Aplikasi CSM dibuat oleh admin beberapa bulan lalu sehingga versinya sudah cukup lama.</p>
+        <p>Fungsi dan kegunaan aplikasi ini adalah untuk mengunduh foto atau video tanpa watermark. Karena merupakan versi pertama, aplikasi ini belum diperbarui dan hanya mendukung TikTok seperti Cinzel.</p>
+      </div>
+      <hr class="divider">
+      <a href="csm.apk" download="CSM APP BY AXEN.apk" class="btn-download">
+        DOWNLOAD CSM
+      </a>
+    </article>
+  </main>
+
+  <!-- POPUP OVERLAY (OTOMATIS MUNCUL DI ATAS HALAMAN UTAMA) -->
+  <div id="welcomePopup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup-card">
+      <img src="asek.jpg" alt="Latar belakang popup" class="popup-bg">
+      <div class="popup-content">
+        <div class="popup-icon">
+          <img src="slip.png" alt="Ikon Axen">
         </div>
-        <hr class="amba">
-        <a href="csm.apk" download="CSM APP BY AXEN" class="btn">
-          DOWNLOAD CSM
-        </a>
+        <h2 id="popupTitle" class="popup-title">SUPPORT AXEN</h2>
+        <div class="popup-actions">
+          <a href="https://whatsapp.com/channel/0029VbEX7eNDjiOkvTJ0Jw3h" target="_blank" rel="noopener noreferrer" class="popup-btn">
+            JOIN CHANNEL
+          </a>
+          <a href="https://wa.me/6283183393938" target="_blank" rel="noopener noreferrer" class="popup-btn">
+            HUB ADMIN
+          </a>
+          <button type="button" id="closePopupBtn" class="popup-btn">
+            TUTUP
+          </button>
+        </div>
+        <p class="powered-by">Powered By Axen</p>
       </div>
     </div>
+
+    <!-- Kartu Total Kunjungan -->
+    <div class="visitor-wrapper">
+      <div class="visitor-card">
+        <img src="ambax.png" alt="Latar jumlah kunjungan" class="visitor-bg">
+        <div class="visitor-content">
+          <h2>TOTAL <span class="text-accent">KUNJUNGAN :</span></h2>
+          <p id="visitorCount" class="visitor-count">MEMUAT...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================
+    // 1. LOGIKA POPUP
+    // ========================================
+    const welcomePopup = document.getElementById('welcomePopup');
+    const closePopupBtn = document.getElementById('closePopupBtn');
+
+    function closePopup() {
+      welcomePopup.classList.add('is-hidden');
+      document.body.classList.remove('modal-open');
+    }
+
+    closePopupBtn.addEventListener('click', closePopup);
+
+    // Tutup jika klik area transparan di luar kartu popup
+    welcomePopup.addEventListener('click', (event) => {
+      if (event.target === welcomePopup) {
+        closePopup();
+      }
+    });
+
+    // Tutup jika menekan tombol Escape di keyboard
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !welcomePopup.classList.contains('is-hidden')) {
+        closePopup();
+      }
+    });
+
+    // ========================================
+    // 2. LOGIKA PENGHITUNG PENGUNJUNG
+    // ========================================
+    // Kosongkan ("") untuk mode lokal sementara.
+    // Isi dengan URL Firebase Realtime Database Anda agar hitungan ASLI lintas semua pengunjung.
+    // Contoh: "https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+    const FIREBASE_DB_URL = "";
+
+    const STORAGE_KEYS = {
+      visited: 'axen_has_visited',
+      localCount: 'axen_local_visitor_count'
+    };
+
+    const visitorCountEl = document.getElementById('visitorCount');
+
+    function renderVisitorCount(total) {
+      const formatted = Number(total).toLocaleString('id-ID');
+      visitorCountEl.textContent = `${formatted} PENGUNJUNG`;
+    }
+
+    function safeGetStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Abaikan jika browser memblokir localStorage
+      }
+    }
+
+    async function updateVisitorCount() {
+      const alreadyVisited = safeGetStorage(STORAGE_KEYS.visited) === 'true';
+      const baseUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+
+      // Mode 1: Hitungan asli global (menggunakan Firebase Realtime Database)
+      if (baseUrl !== '') {
+        try {
+          if (!alreadyVisited) {
+            const response = await fetch(`${baseUrl}/counter.json`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                total: { '.sv': { increment: 1 } }
+              })
+            });
+
+            if (!response.ok) throw new Error('Gagal menambah hitungan');
+            const data = await response.json();
+
+            if (typeof data.total === 'number') {
+              safeSetStorage(STORAGE_KEYS.visited, 'true');
+              renderVisitorCount(data.total);
+              return;
+            }
+          } else {
+            const response = await fetch(`${baseUrl}/counter/total.json`);
+            if (!response.ok) throw new Error('Gagal mengambil hitungan');
+            const total = await response.json();
+            renderVisitorCount(total || 0);
+            return;
+          }
+        } catch (error) {
+          visitorCountEl.textContent = '- PENGUNJUNG';
+          return;
+        }
+      }
+
+      // Mode 2: Fallback lokal (hanya tersimpan di browser perangkat ini)
+      let localTotal = Number(safeGetStorage(STORAGE_KEYS.localCount) || 0);
+      if (!alreadyVisited) {
+        localTotal += 1;
+        safeSetStorage(STORAGE_KEYS.localCount, String(localTotal));
+        safeSetStorage(STORAGE_KEYS.visited, 'true');
+      }
+      renderVisitorCount(localTotal);
+    }
+
+    updateVisitorCount();
+  </script>
 </body>
 </html>
