@@ -28,6 +28,9 @@
       --font-main: 'FontMain', monospace;
       --font-popup: 'FontPopup', Arial, sans-serif;
 
+      --container-max: 900px;
+      --popup-max: 420px;
+
       --border-dark: 1.5px solid #000000;
       --border-popup: 2px solid #000000;
       --glass-dark: rgba(0, 0, 0, 0.11);
@@ -57,11 +60,12 @@
 
     body {
       font-family: var(--font-main);
+      width: 100%;
       min-height: 100vh;
       background-image: url('mam.png');
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
+      background-attachment: scroll;
       background-repeat: no-repeat;
       user-select: none;
       -ms-user-select: none;
@@ -95,9 +99,8 @@
       width: 100%;
       height: 62px;
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
-      padding: 10px 18px;
       background: var(--glass-dark);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
@@ -105,9 +108,21 @@
       z-index: 10;
     }
 
+    .header-inner {
+      width: 100%;
+      max-width: var(--container-max);
+      height: 100%;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .site-header img {
       width: 40px;
       height: 40px;
+      flex-shrink: 0;
       object-fit: cover;
       border: var(--border-dark);
       border-radius: 10px;
@@ -124,18 +139,24 @@
     .container {
       display: flex;
       flex-direction: column;
+      align-items: stretch;
       gap: 12px;
       width: 100%;
-      max-width: 360px;
-      margin: 0 auto 20px;
-      padding: 76px 12px 0;
+      max-width: var(--container-max);
+      margin: 0 auto 28px;
+      padding: 76px 14px 0;
+    }
+
+    .container > .divider {
+      margin: 2px 0;
     }
 
     .profile-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 10px;
+      width: 100%;
+      padding: 12px;
       background-color: var(--glass-dark);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
@@ -156,6 +177,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      flex: 1;
       min-width: 0;
     }
 
@@ -167,13 +189,13 @@
     .profile-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
     .tag {
       font-size: 10px;
       color: navy;
-      padding: 5px 6px;
+      padding: 5px 8px;
       background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
@@ -234,7 +256,7 @@
 
     .notif-text {
       font-size: 12.5px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .notif-close {
@@ -256,7 +278,6 @@
       transition: opacity 150ms ease;
     }
 
-    .notif-close:hover,
     .notif-close:active {
       opacity: 0.55;
     }
@@ -268,10 +289,19 @@
     }
 
     /* ========================================
-       6. KARTU APLIKASI (PROJECT)
+       6. GRID & KARTU APLIKASI (PROJECT)
        ======================================== */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
     .app-card {
-      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
       width: 100%;
       background: var(--glass-light);
       backdrop-filter: blur(5px);
@@ -285,6 +315,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      width: 100%;
     }
 
     .badge-project {
@@ -334,9 +365,10 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 10px;
+      flex: 1;
+      padding: 10px 12px;
       font-size: 13px;
-      line-height: 1.4;
+      line-height: 1.45;
       width: 100%;
       background: var(--glass-light-soft);
       backdrop-filter: blur(2px);
@@ -357,7 +389,7 @@
       -webkit-backdrop-filter: blur(3px);
       border: var(--border-dark);
       border-radius: 12px;
-      transition: background-color 200ms ease;
+      transition: background-color 200ms ease, transform 150ms ease;
     }
 
     .btn-download:active {
@@ -370,16 +402,15 @@
     .popup-overlay {
       position: fixed;
       inset: 0;
-      padding: 16px;
+      padding: 20px 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      gap: 12px;
       background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 1000;
+      overflow-y: auto;
       opacity: 1;
       visibility: visible;
       transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -391,11 +422,21 @@
       pointer-events: none;
     }
 
+    .popup-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: var(--popup-max);
+      margin: auto;
+      padding: 0 14px;
+    }
+
     .popup-card {
       position: relative;
       width: 100%;
-      max-width: 350px;
-      padding: 14px 12px;
+      padding: 18px 16px;
       border: var(--border-popup);
       border-radius: 15px;
       overflow: hidden;
@@ -482,7 +523,6 @@
        ======================================== */
     .visitor-wrapper {
       width: 100%;
-      max-width: 350px;
     }
 
     .visitor-card {
@@ -505,7 +545,7 @@
     .visitor-content {
       position: absolute;
       inset: 0;
-      padding: 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -520,10 +560,101 @@
 
     .visitor-count {
       font-family: var(--font-popup);
-      font-size: 26px;
+      font-size: clamp(20px, 6vw, 26px);
       line-height: 1;
       white-space: nowrap;
       color: #ffffff;
+    }
+
+    /* ========================================
+       9. RESPONSIF TABLET & PC + HOVER MOUSE
+       ======================================== */
+    @media (hover: hover) {
+      .notif-close:hover {
+        opacity: 0.55;
+      }
+
+      .btn-download:hover,
+      .popup-btn:hover {
+        background-color: var(--glass-btn-active);
+      }
+    }
+
+    @media (min-width: 720px) {
+      body {
+        background-attachment: fixed;
+      }
+
+      .site-header {
+        height: 68px;
+      }
+
+      .header-inner {
+        padding: 10px 24px;
+      }
+
+      .site-header img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .site-header h1 {
+        font-size: 22px;
+      }
+
+      .container {
+        gap: 16px;
+        margin: 0 auto 36px;
+        padding: 88px 24px 0;
+      }
+
+      .profile-card {
+        padding: 16px 20px;
+        gap: 18px;
+      }
+
+      .profile-card img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .profile-name {
+        font-size: 24px;
+      }
+
+      .tag {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      .notif-card {
+        padding: 16px 52px 16px 18px;
+      }
+
+      .notif-title {
+        font-size: 15px;
+      }
+
+      .notif-text {
+        font-size: 13.5px;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .app-card {
+        padding: 14px;
+      }
+
+      .app-title {
+        font-size: 22px;
+      }
+
+      .app-desc {
+        font-size: 13.5px;
+      }
     }
   </style>
 </head>
@@ -531,8 +662,10 @@
 
   <!-- HEADER UTAMA -->
   <header class="site-header">
-    <img src="x.png" alt="Logo My Collection">
-    <h1>MY <span class="text-accent">COLLECTION</span></h1>
+    <div class="header-inner">
+      <img src="x.png" alt="Logo My Collection">
+      <h1>MY <span class="text-accent">COLLECTION</span></h1>
+    </div>
   </header>
 
   <!-- KONTEN UTAMA -->
@@ -559,78 +692,83 @@
       <button type="button" id="closeNotifBtn" class="notif-close" aria-label="Tutup pemberitahuan">&times;</button>
     </section>
 
-    <!-- Kartu Aplikasi: CINZEL -->
-    <article class="app-card">
-      <div class="app-badges">
-        <span class="badge-project">PROJECT</span>
-        <span class="badge-safe">100% AMAN</span>
-      </div>
-      <img src="cinzel-logo.jpg" alt="Logo CINZEL App" class="app-cover">
-      <h2 class="app-title">CINZEL APP</h2>
-      <hr class="divider">
-      <h3 class="section-label">DESCRIPTION</h3>
-      <div class="app-desc">
-        <p>Aplikasi Axen pada bulan Oktober atau November 2026.</p>
-        <p>Fungsi dan kegunaan aplikasi ini adalah untuk mengunduh foto atau video tanpa watermark sekaligus mengunduh audio pada video TikTok.</p>
-      </div>
-      <hr class="divider">
-      <a href="cinzel.apk" download="CINZEL APP BY AXEN.apk" class="btn-download">
-        DOWNLOAD CINZEL
-      </a>
-    </article>
+    <!-- Daftar Aplikasi -->
+    <div class="apps-grid">
+      <!-- Kartu Aplikasi: CINZEL -->
+      <article class="app-card">
+        <div class="app-badges">
+          <span class="badge-project">PROJECT</span>
+          <span class="badge-safe">100% AMAN</span>
+        </div>
+        <img src="cinzel-logo.jpg" alt="Logo CINZEL App" class="app-cover">
+        <h2 class="app-title">CINZEL APP</h2>
+        <hr class="divider">
+        <h3 class="section-label">DESCRIPTION</h3>
+        <div class="app-desc">
+          <p>Aplikasi Axen pada bulan Oktober atau November 2026.</p>
+          <p>Fungsi dan kegunaan aplikasi ini adalah untuk mengunduh foto atau video tanpa watermark sekaligus mengunduh audio pada video TikTok.</p>
+        </div>
+        <hr class="divider">
+        <a href="cinzel.apk" download="CINZEL APP BY AXEN.apk" class="btn-download">
+          DOWNLOAD CINZEL
+        </a>
+      </article>
 
-    <!-- Kartu Aplikasi: CSM -->
-    <article class="app-card">
-      <div class="app-badges">
-        <span class="badge-project">PROJECT</span>
-        <span class="badge-safe">100% AMAN</span>
-      </div>
-      <img src="app_icon.png" alt="Logo CSM App" class="app-cover">
-      <h2 class="app-title">CSM APP</h2>
-      <hr class="divider">
-      <h3 class="section-label">DESCRIPTION</h3>
-      <div class="app-desc">
-        <p>Aplikasi CSM dibuat oleh admin beberapa bulan lalu sehingga versinya sudah cukup lama.</p>
-        <p>Fungsi dan kegunaan aplikasi ini adalah untuk mengunduh foto atau video tanpa watermark. Karena merupakan versi pertama, aplikasi ini belum diperbarui dan hanya mendukung TikTok seperti Cinzel.</p>
-      </div>
-      <hr class="divider">
-      <a href="csm.apk" download="CSM APP BY AXEN.apk" class="btn-download">
-        DOWNLOAD CSM
-      </a>
-    </article>
+      <!-- Kartu Aplikasi: CSM -->
+      <article class="app-card">
+        <div class="app-badges">
+          <span class="badge-project">PROJECT</span>
+          <span class="badge-safe">100% AMAN</span>
+        </div>
+        <img src="app_icon.png" alt="Logo CSM App" class="app-cover">
+        <h2 class="app-title">CSM APP</h2>
+        <hr class="divider">
+        <h3 class="section-label">DESCRIPTION</h3>
+        <div class="app-desc">
+          <p>Aplikasi CSM dibuat oleh admin beberapa bulan lalu sehingga versinya sudah cukup lama.</p>
+          <p>Fungsi dan kegunaan aplikasi ini adalah untuk mengunduh foto atau video tanpa watermark. Karena merupakan versi pertama, aplikasi ini belum diperbarui dan hanya mendukung TikTok seperti Cinzel.</p>
+        </div>
+        <hr class="divider">
+        <a href="csm.apk" download="CSM APP BY AXEN.apk" class="btn-download">
+          DOWNLOAD CSM
+        </a>
+      </article>
+    </div>
   </main>
 
   <!-- POPUP OVERLAY -->
   <div id="welcomePopup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-    <div class="popup-card">
-      <img src="asek.jpg" alt="Latar belakang popup" class="popup-bg">
-      <div class="popup-content">
-        <div class="popup-icon">
-          <img src="slip.png" alt="Ikon Axen">
+    <div class="popup-container">
+      <div class="popup-card">
+        <img src="asek.jpg" alt="Latar belakang popup" class="popup-bg">
+        <div class="popup-content">
+          <div class="popup-icon">
+            <img src="slip.png" alt="Ikon Axen">
+          </div>
+          <h2 id="popupTitle" class="popup-title">SUPPORT AXEN</h2>
+          <div class="popup-actions">
+            <a href="https://whatsapp.com/channel/0029VbEX7eNDjiOkvTJ0Jw3h" target="_blank" rel="noopener noreferrer" class="popup-btn">
+              JOIN CHANNEL
+            </a>
+            <a href="https://wa.me/6283183393938" target="_blank" rel="noopener noreferrer" class="popup-btn">
+              HUB ADMIN
+            </a>
+            <button type="button" id="closePopupBtn" class="popup-btn">
+              TUTUP
+            </button>
+          </div>
+          <p class="powered-by">Powered By Axen</p>
         </div>
-        <h2 id="popupTitle" class="popup-title">SUPPORT AXEN</h2>
-        <div class="popup-actions">
-          <a href="https://whatsapp.com/channel/0029VbEX7eNDjiOkvTJ0Jw3h" target="_blank" rel="noopener noreferrer" class="popup-btn">
-            JOIN CHANNEL
-          </a>
-          <a href="https://wa.me/6283183393938" target="_blank" rel="noopener noreferrer" class="popup-btn">
-            HUB ADMIN
-          </a>
-          <button type="button" id="closePopupBtn" class="popup-btn">
-            TUTUP
-          </button>
-        </div>
-        <p class="powered-by">Powered By Axen</p>
       </div>
-    </div>
 
-    <!-- Kartu Total Kunjungan -->
-    <div class="visitor-wrapper">
-      <div class="visitor-card">
-        <img src="ambax.png" alt="Latar jumlah kunjungan" class="visitor-bg">
-        <div class="visitor-content">
-          <h2>TOTAL <span class="text-accent">KUNJUNGAN :</span></h2>
-          <p id="visitorCount" class="visitor-count">MEMUAT...</p>
+      <!-- Kartu Total Kunjungan -->
+      <div class="visitor-wrapper">
+        <div class="visitor-card">
+          <img src="ambax.png" alt="Latar jumlah kunjungan" class="visitor-bg">
+          <div class="visitor-content">
+            <h2>TOTAL <span class="text-accent">KUNJUNGAN :</span></h2>
+            <p id="visitorCount" class="visitor-count">MEMUAT...</p>
+          </div>
         </div>
       </div>
     </div>
@@ -641,6 +779,7 @@
     // 1. LOGIKA POPUP
     // ========================================
     const welcomePopup = document.getElementById('welcomePopup');
+    const popupContainer = welcomePopup.querySelector('.popup-container');
     const closePopupBtn = document.getElementById('closePopupBtn');
 
     function closePopup() {
@@ -651,7 +790,7 @@
     closePopupBtn.addEventListener('click', closePopup);
 
     welcomePopup.addEventListener('click', (event) => {
-      if (event.target === welcomePopup) {
+      if (event.target === welcomePopup || event.target === popupContainer) {
         closePopup();
       }
     });
